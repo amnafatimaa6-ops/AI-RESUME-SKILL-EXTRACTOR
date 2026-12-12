@@ -1,4 +1,3 @@
-# AI-RESUME-SKILL-EXTRACTOR
 # 🧠 AI Resume Skill Extractor
 
 Hi! I built this app for my internship. You give it a resume and a job description, and it shows you which skills match and which ones are missing.
@@ -9,11 +8,11 @@ Hi! I built this app for my internship. You give it a resume and a job descripti
 
 **1. First, I upload a resume and paste the job description** (here it's a sample data analyst resume)
 
-![Resume upload and job description screen](demo.gif)
+![Resume upload and job description screen](https://raw.githubusercontent.com/amnafatimaa6-ops/Internship_Projects/main/Resume_extractor/demo.gif)
 
 **2. Then I get the results** (this one is from a different example, a software developer)
 
-![Dashboard with skill coverage, matched skills and missing skills](demo2.gif)
+![Dashboard with skill coverage, matched skills and missing skills](https://raw.githubusercontent.com/amnafatimaa6-ops/Internship_Projects/main/Resume_extractor/demo2.gif)
 
 ## What my app can do
 
@@ -40,8 +39,8 @@ Just to be clear, I used rules and classic text analysis here. There's no large 
 ## Want to run it yourself?
 
 ```bash
-git clone https://github.com/amnafatimaa6-ops/Internship_Projects.git
-cd Internship_Projects/Resume_extractor
+git clone https://github.com/amnafatimaa6-ops/AI-RESUME-SKILL-EXTRACTOR.git
+cd AI-RESUME-SKILL-EXTRACTOR
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
@@ -53,10 +52,9 @@ On macOS or Linux, use `source venv/bin/activate` instead of `venv\Scripts\activ
 ## What's inside
 
 ```text
-Resume_extractor/
+AI-RESUME-SKILL-EXTRACTOR/
 ├── app.py                  # Streamlit dashboard
 ├── requirements.txt        # Python packages
-├── demo.gif, demo2.gif     # Demo recordings
 └── src/
     ├── analyzer.py         # Runs the full analysis
     ├── skill_extractor.py  # Skill list and matching
