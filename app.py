@@ -1,8 +1,5 @@
-# ============================================================
 # AI RESUME SKILL EXTRACTOR
 # APPLICATION: STREAMLIT DASHBOARD
-# VERSION: 4.0
-# ============================================================
 
 import streamlit as st
 import json
@@ -19,9 +16,7 @@ from src.analyzer import analyze_resume
 from src.profile_builder import build_candidate_profile
 
 
-# ============================================================
 # 1. PAGE CONFIGURATION
-# ============================================================
 
 st.set_page_config(
     page_title="AI Resume Skill Extractor",
@@ -31,9 +26,8 @@ st.set_page_config(
 )
 
 
-# ============================================================
 # 2. SESSION STATE
-# ============================================================
+
 
 SESSION_DEFAULTS = {
     "analysis_result": None,
@@ -47,9 +41,9 @@ for key, default_value in SESSION_DEFAULTS.items():
         st.session_state[key] = default_value
 
 
-# ============================================================
+
 # 3. CUSTOM CSS
-# ============================================================
+
 
 st.markdown("""
 <style>
@@ -89,10 +83,8 @@ div[data-testid="stMetric"] {
 </style>
 """, unsafe_allow_html=True)
 
-
-# ============================================================
 # 4. DOCUMENT EXTRACTION
-# ============================================================
+
 
 def extract_pdf_text(file):
 
@@ -192,9 +184,8 @@ def extract_resume_text(file):
     return extractor(file)
 
 
-# ============================================================
 # 5. GENERAL HELPERS
-# ============================================================
+
 
 def is_empty(value):
 
@@ -359,9 +350,9 @@ def get_fingerprint(resume_text, job_description):
     ).hexdigest()
 
 
-# ============================================================
+
 # 6. ENTITY MERGING
-# ============================================================
+
 
 def merge_data(primary, secondary):
     """
@@ -415,9 +406,8 @@ def merge_data(primary, secondary):
     return primary
 
 
-# ============================================================
 # 7. SKILL RESULT HELPERS
-# ============================================================
+
 
 def get_category_results(skill_gap):
 
@@ -520,9 +510,8 @@ def get_skill_gap(result, job_match):
     return {}
 
 
-# ============================================================
 # 8. SIDEBAR
-# ============================================================
+
 
 with st.sidebar:
 
@@ -561,9 +550,8 @@ with st.sidebar:
     st.caption("Built with Python and Streamlit")
 
 
-# ============================================================
 # 9. MAIN HEADER
-# ============================================================
+
 
 st.title("AI Resume Skill Extractor")
 
@@ -576,9 +564,9 @@ st.write(
 st.divider()
 
 
-# ============================================================
+
 # 10. INPUT SECTION
-# ============================================================
+
 
 left, right = st.columns(2)
 
@@ -610,9 +598,7 @@ with right:
     )
 
 
-# ============================================================
 # 11. RESUME TEXT PROCESSING
-# ============================================================
 
 resume_text = ""
 
@@ -653,9 +639,9 @@ elif resume_text_input.strip():
     st.success("Resume text loaded successfully.")
 
 
-# ============================================================
+
 # 12. INPUT VALIDATION AND ANALYSIS
-# ============================================================
+
 
 st.divider()
 
@@ -777,9 +763,8 @@ if analyse_button:
             st.exception(error)
 
 
-# ============================================================
+
 # 13. RESULTS VALIDATION
-# ============================================================
 
 saved_result = st.session_state.get(
     "analysis_result"
@@ -815,9 +800,9 @@ elif current_fingerprint != saved_fingerprint:
 
 else:
 
-    # ========================================================
+   
     # 14. INITIALIZE ALL RESULT VARIABLES
-    # ========================================================
+  
 
     result = saved_result
 
@@ -862,9 +847,9 @@ else:
         skill_gap
     )
 
-    # ========================================================
+    
     # 15. CENTRAL SKILL RESULTS
-    # ========================================================
+
 
     matched = get_skill_list(
         skill_gap,
@@ -908,9 +893,9 @@ else:
             "missing_skills"
         )
 
-    # ========================================================
+    
     # 16. ANALYSIS DASHBOARD
-    # ========================================================
+  
 
     st.divider()
 
@@ -966,9 +951,9 @@ else:
         "Neither score independently determines candidate suitability."
     )
 
-    # ========================================================
+    
     # 17. MATCHED AND MISSING SKILLS
-    # ========================================================
+  
 
     st.divider()
 
@@ -986,9 +971,9 @@ else:
 
         display_value(missing)
 
-    # ========================================================
+    
     # 18. CATEGORY BREAKDOWN
-    # ========================================================
+    
 
     st.divider()
 
@@ -1038,9 +1023,8 @@ else:
             "No category-level matching information was returned."
         )
 
-    # ========================================================
+   
     # 19. EXTRACTED RESUME SKILLS
-    # ========================================================
 
     st.divider()
 
@@ -1081,9 +1065,9 @@ else:
 
         st.info("No extracted resume skills available.")
 
-    # ========================================================
+    
     # 20. STRUCTURED CANDIDATE PROFILE
-    # ========================================================
+    
 
     st.divider()
 
@@ -1161,9 +1145,9 @@ else:
                 completeness["missing_sections"]
             )
 
-    # ========================================================
+    
     # 21. CANDIDATE CONTACT INFORMATION
-    # ========================================================
+    
 
     st.divider()
 
@@ -1193,9 +1177,8 @@ else:
             candidate.get("urls", [])
         )
 
-    # ========================================================
+    
     # 22. PROFESSIONAL DOMAINS
-    # ========================================================
 
     st.subheader("Professional Domains")
 
@@ -1206,9 +1189,9 @@ else:
 
     display_value(domains)
 
-    # ========================================================
+    
     # 23. CANDIDATE SKILLS BY DOMAIN
-    # ========================================================
+    
 
     st.subheader("Candidate Skills by Domain")
 
@@ -1231,9 +1214,9 @@ else:
 
         st.info("No candidate skills available.")
 
-    # ========================================================
+    
     # 24. ACADEMIC AND PROFESSIONAL INFORMATION
-    # ========================================================
+    
 
     st.divider()
 
@@ -1292,9 +1275,9 @@ else:
 
             display_value(value)
 
-    # ========================================================
+    
     # 25. JOB MATCH PROFILE
-    # ========================================================
+    
 
     st.divider()
 
@@ -1342,9 +1325,8 @@ else:
 
             display_value(values)
 
-    # ========================================================
+    
     # 26. ANALYSIS DETAILS
-    # ========================================================
 
     with st.expander("View Analysis Details"):
 
@@ -1360,9 +1342,9 @@ else:
 
         st.write(list(job_match.keys()))
 
-    # ========================================================
+    
     # 27. EXPORT ANALYSIS
-    # ========================================================
+    
 
     st.divider()
 
